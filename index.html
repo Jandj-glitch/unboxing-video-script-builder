@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unboxing Video Script Builder</title><style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fff7ed;color:#1f2937}main{max-width:860px;margin:auto;padding:24px}h1{font-size:2rem}.card{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:20px;margin:16px 0}label{display:block;font-weight:700;margin:12px 0 4px}input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d1d5db;border-radius:10px;font-size:1rem}button,a.cta{display:inline-block;background:#ea580c;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;cursor:pointer;margin:8px 8px 0 0}pre{white-space:pre-wrap;background:#111827;color:#f9fafb;padding:16px;border-radius:12px;line-height:1.5}.small{color:#6b7280}</style></head><body><main><h1>📦 Unboxing Video Script Builder</h1><p>Turn any product into a ready-to-film <b>15-second unboxing video script</b> — hooks, shot list, overlays, caption and CTA.</p><section class="card"><label>Product name</label><input id="name" value="Glow Mini Humidifier"><label>Niche</label><input id="niche" value="home wellness"><label>Price</label><input id="price" value="$19"><label>Main benefit</label><input id="benefit" value="quiet mist for a calmer desk"><label>Target buyer</label><input id="buyer" value="busy desk workers"><br><button onclick="build()">Build my 15-second script</button></section><section class="card"><h2>Your script</h2><pre id="out">Press the button above.</pre><button onclick="copyText()">Copy script</button><button onclick="copyCaption()">Copy caption + hashtags</button><p id="msg" class="small"></p></section><section class="card"><h2>Want the video made for you?</h2><p>Send a product photo or link and see a preview first.</p><a class="cta" href="https://x.com/Johnsonjaebamy">$5 trial product video / $5 design — preview first</a></section><p class="small">Free original tool by Chibi Tỉnh Bơ / Deadpan Chibi. MIT licensed.</p></main><script>let caption='';function v(id){return document.getElementById(id).value.trim()||'this product'}function build(){const n=v('name'),ni=v('niche'),p=v('price'),b=v('benefit'),t=v('buyer');const hooks=[`Stop scrolling, ${t} — watch this ${n} open.`,`I paid ${p} for this. Was it worth it?`,`POV: your ${ni} upgrade just arrived.`,`Nobody talks about this part of the ${n}…`,`3 seconds in and I already get the hype.`,`Unboxing the ${n} so you do not have to guess.`];caption=`Unboxing the ${n} (${p}) — made for ${t}. ${b}. Would you try it? #unboxing #${ni.replace(/[^a-z0-9]/gi,'')} #productvideo #smallshop #tiktokmademebuyit`;const s=`15-SECOND UNBOXING SCRIPT — ${n}
+
+0-3s HOOK OPTIONS (pick one):
+${hooks.map((h,i)=>(i+1)+'. '+h).join('\n')}
+
+TIMESTAMPED SHOT LIST:
+0-3s: Sealed box close-up, tap the lid, say your hook.
+3-6s: Peel/open slowly toward camera; keep hands in frame.
+6-9s: Reveal the ${n}; rotate it once in good light.
+9-12s: Show the main benefit in action: ${b}.
+12-15s: Hold it beside the box, smile/nod, deliver the CTA.
+
+ON-SCREEN TEXT OVERLAYS:
+0-3s: "Wait for the reveal 👀"
+3-6s: "${n} — ${p}"
+6-9s: "First look"
+9-12s: "${b}"
+12-15s: "Link in bio / DM to order"
+
+CAPTION + HASHTAGS:
+${caption}
+
+CTA:
+"${t}, tap the link or DM me 'UNBOX' and I will send the details."`;document.getElementById('out').textContent=s;document.getElementById('msg').textContent='Built. Copy it and film vertically (9:16).'}async function copyText(){await navigator.clipboard.writeText(document.getElementById('out').textContent);document.getElementById('msg').textContent='Script copied.'}async function copyCaption(){if(!caption)build();await navigator.clipboard.writeText(caption);document.getElementById('msg').textContent='Caption copied.'}build();</script></body></html>
